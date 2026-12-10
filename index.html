@@ -6,7 +6,7 @@
 <title>Giffen &amp; Co</title>
 <meta name="description" content="Giffen &amp; Co is a cultivated portfolio of independent, internet optimized brands.">
 <meta name="theme-color" content="#F4EBD6">
-<link rel="icon" type="image/png" href="assets/logo-wheat.png">
+<link rel="icon" type="image/png" href="logo-wheat.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@
   </button>
 
   <div class="hero">
-    <img src="assets/logo-wheat.png" alt="Giffen &amp; Co wheat logo">
+    <img src="logo-wheat.png" alt="Giffen &amp; Co wheat logo">
     <h1>Giffen &amp; Co</h1>
     <p class="tagline">A cultivated portfolio of independent, internet optimized brands.</p>
     <div class="rule"></div>
@@ -105,7 +105,7 @@
   <div class="row" id="row-mid" aria-hidden="true" style="bottom:128px;height:280px"></div>
 
   <button type="button" class="team" id="team" data-login="team" aria-label="Team Login">
-    <span class="seal"><img src="assets/logo-wheat.png" alt=""></span>
+    <span class="seal"><img src="logo-wheat.png" alt=""></span>
     <span class="tag">Team Login</span>
   </button>
 
@@ -128,7 +128,7 @@
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <div class="dhead">
-      <img src="assets/logo-wheat.png" alt="">
+      <img src="logo-wheat.png" alt="">
       <h2 id="login-title">Partner Login</h2>
       <p id="login-sub">Secure access for Giffen &amp; Co partners.</p>
     </div>
@@ -153,9 +153,9 @@
   let seed = 7;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   const layers = [
-    { el: 'row-back',  src: 'assets/stalk-back.svg',  n: 80, hMin: 140, hMax: 185, beat: 4.2, base: 218, depth: 0.6 },
-    { el: 'row-mid',   src: 'assets/stalk-mid.svg',   n: 56, hMin: 220, hMax: 275, beat: 3.6, base: 128, depth: 0.8 },
-    { el: 'row-front', src: 'assets/stalk-front.svg', n: 34, hMin: 280, hMax: 340, beat: 3.0, base: 54,  depth: 1.0 }
+    { el: 'row-back',  src: 'stalk-back.svg',  n: 80, hMin: 140, hMax: 185, beat: 4.2, base: 218, depth: 0.6 },
+    { el: 'row-mid',   src: 'stalk-mid.svg',   n: 56, hMin: 220, hMax: 275, beat: 3.6, base: 128, depth: 0.8 },
+    { el: 'row-front', src: 'stalk-front.svg', n: 34, hMin: 280, hMax: 340, beat: 3.0, base: 54,  depth: 1.0 }
   ];
   const stalks = [];
   for (const L of layers) {
