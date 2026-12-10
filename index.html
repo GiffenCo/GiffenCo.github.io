@@ -1,70 +1,283 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Giffen & Co</title>
-  <link rel="icon" type="image/x-icon" href="/favicon16.ico">
-  <style>
-    #ip {
-      color: lightgrey;
-    }
-    .light-grey-text {
-      color: #ebebeb;
-    }
-    .footer{
-      position:absolute;
-      bottom:0;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giffen &amp; Co</title>
+<meta name="description" content="Giffen &amp; Co is a cultivated portfolio of independent, internet optimized brands.">
+<meta name="theme-color" content="#F4EBD6">
+<link rel="icon" type="image/png" href="assets/logo-wheat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #F4EBD6; color: #3B2A16; font-family: 'Inter', system-ui, sans-serif; }
+  a { color: #3B2A16; } a:hover { color: #8E5F24; }
+
+  main { position: relative; height: 100vh; height: 100dvh; min-height: 820px; overflow: hidden; }
+  .sun { position: absolute; top: 8%; left: 50%; width: 560px; height: 560px; margin-left: -280px; border-radius: 50%; background: #F6D58E; opacity: .55; filter: blur(48px); }
+
+  .hero { position: absolute; inset: 0 0 360px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px 24px 0; text-align: center; z-index: 2; animation: rise 1.6s ease-out both; }
+  .hero img { height: 96px; width: auto; }
+  .hero h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 8vw, 104px); line-height: 1; letter-spacing: .01em; }
+  .tagline { margin: 0; max-width: 640px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #5A4223; }
+  .rule { width: 48px; height: 1px; background: #8E5F24; margin: 6px 0; }
+  .eyebrow { margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #5A4223; }
+  .mail { font-size: 15px; letter-spacing: .06em; text-decoration: none; border-bottom: 1px solid #8E5F24; padding: 10px 2px 4px; }
+
+  .plink { position: absolute; top: 20px; right: 24px; z-index: 4; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: none; border: 0; cursor: pointer; color: #3B2A16; font: 500 12px 'Inter', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+  .plink:hover { color: #8E5F24; }
+
+  .band { position: absolute; left: 0; right: 0; bottom: 0; }
+  .row { position: absolute; left: -2%; right: -2%; pointer-events: none; }
+  .sw { position: absolute; bottom: 0; transform-origin: 50% 100%; transition: transform 1.1s cubic-bezier(.34,1.56,.64,1); will-change: transform; }
+  .stalk { display: block; height: 100%; width: auto; transform-origin: 50% 100%; animation: sway ease-in-out infinite; }
+
+  .team { position: absolute; right: 6%; bottom: 92px; width: 100px; padding: 6px 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: .08; transform: scale(.92); transition: opacity .6s ease, transform .6s cubic-bezier(.34,1.56,.64,1); }
+  .team:focus-visible { opacity: 1 !important; outline: 2px solid #3B2A16; outline-offset: 4px; }
+  .seal { width: 68px; height: 68px; border-radius: 50%; background: #FBF6EA; border: 2px solid #3B2A16; box-shadow: inset 0 0 0 4px #FBF6EA, inset 0 0 0 5px #8E5F24; display: flex; align-items: center; justify-content: center; }
+  .seal img { height: 36px; width: auto; }
+  .tag { padding: 4px 10px; border-radius: 2px; background: #3B2A16; color: #F4EBD6; font: 500 10px 'Inter', system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+
+  footer { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; padding: 0 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #F4EBD6; z-index: 3; }
+  .visitor { justify-self: end; display: flex; align-items: center; gap: 8px; font: 12px ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .04em; text-transform: none; }
+  .visitor[hidden] { display: none; }
+
+  dialog { width: min(380px, calc(100% - 48px)); padding: 40px 36px 32px; background: #FBF6EA; color: #3B2A16; border: 1px solid #E2C78E; border-radius: 4px; box-shadow: 0 24px 60px rgba(59,42,22,.25); }
+  dialog::backdrop { background: rgba(59,42,22,.38); backdrop-filter: blur(5px); }
+  .dlg { display: flex; flex-direction: column; gap: 18px; }
+  .x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; color: #3B2A16; }
+  .dhead { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .dhead img { height: 44px; width: auto; }
+  .dhead h2 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1; }
+  .dhead p { margin: 0; font-size: 13px; line-height: 1.5; color: #5A4223; }
+  form { display: flex; flex-direction: column; gap: 14px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #5A4223; }
+  input { height: 44px; padding: 0 12px; border: 1px solid #CFA45A; border-radius: 3px; background: #FFFDF7; font: 15px 'Inter', system-ui, sans-serif; color: #3B2A16; outline: none; }
+  input:focus { border-color: #3B2A16; box-shadow: 0 0 0 3px rgba(201,154,75,.35); }
+  .err { margin: 0; padding: 10px 12px; border-radius: 3px; background: #F6E3DC; font-size: 13px; line-height: 1.45; color: #7A2914; }
+  .err[hidden] { display: none; }
+  .go { height: 46px; margin-top: 4px; border: 0; border-radius: 3px; background: #3B2A16; color: #F4EBD6; font: 500 13px 'Inter', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .go[disabled] { cursor: progress; }
+  .spin { width: 14px; height: 14px; border: 2px solid rgba(244,235,214,.35); border-top-color: #F4EBD6; border-radius: 50%; animation: spin .8s linear infinite; }
+  .spin[hidden] { display: none; }
+
+  @keyframes sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 720px) {
+    footer { grid-template-columns: 1fr; row-gap: 4px; justify-items: center; height: auto; min-height: 64px; padding: 10px 16px; }
+    footer > span:first-child { display: none; }
+    .visitor { justify-self: center; }
+    .hero { inset: 0 0 300px 0; }
+    .row { left: -25%; right: -25%; transform: scale(.72); transform-origin: 50% 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stalk, .hero { animation: none; }
+    .sw { transform: none !important; }
+  }
+</style>
 </head>
-
 <body>
-  <p style="text-align:center">
-    <img alt="Giffen & Co" src="https://raw.githubusercontent.com/GiffenCo/GiffenCo.github.io/492c67559ad9909d3f83b83ecfab4366a750e43a/3%20%20Wheat.png" style="height:292px; width:250px" />
-  </p>
+<main id="field">
+  <div class="sun" aria-hidden="true"></div>
 
-  <p style="text-align:center">
-    Giffen & Co is a cultivated portfolio of independent, internet optimized, brands.
-  </p>
+  <button type="button" class="plink" data-login="partner">
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Partner Login
+  </button>
 
-  <p style="text-align:center">
-    We always review collaboration requests. Please reach out, we would love to chat; <a href="mailto:inquiries@giffen.co?subject=I%20would%20love%20to%20collaborate%20on...&amp;body=Hello%20Giffen%20Team%2C%20%0A%0AMy%20name%20is">inquiries@giffen.co</a>
-  </p>
-  <p> </p>
-  <p> </p>
-  <p> </p>
-  <p> </p>
-  <p> </p>
+  <div class="hero">
+    <img src="assets/logo-wheat.png" alt="Giffen &amp; Co wheat logo">
+    <h1>Giffen &amp; Co</h1>
+    <p class="tagline">A cultivated portfolio of independent, internet optimized brands.</p>
+    <div class="rule"></div>
+    <p class="eyebrow">We always review collaboration requests</p>
+    <a class="mail" href="mailto:inquiries@giffen.co">inquiries@giffen.co</a>
+  </div>
+
+  <div class="band" aria-hidden="true" style="height:230px;background:#E8D3A2"></div>
+  <div class="row" id="row-back" aria-hidden="true" style="bottom:218px;height:190px"></div>
+  <div class="band" aria-hidden="true" style="height:140px;background:#CFA45A"></div>
+  <div class="row" id="row-mid" aria-hidden="true" style="bottom:128px;height:280px"></div>
+
+  <button type="button" class="team" id="team" data-login="team" aria-label="Team Login">
+    <span class="seal"><img src="assets/logo-wheat.png" alt=""></span>
+    <span class="tag">Team Login</span>
+  </button>
+
+  <div class="band" aria-hidden="true" style="height:64px;background:#8E5F24"></div>
+  <div class="row" id="row-front" aria-hidden="true" style="bottom:54px;height:380px"></div>
+
   <footer>
-    <p style="text-align:center" class="light-grey-text">
-      Giffen & Co, LLC, All rights reserved.&nbsp;&nbsp;Ⓒ2024
-    </p>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    </br>
-    <p style="text-align:right" class="light-grey-text">
-      <em>Your browser fingerprint and IP Address, </em> <span id="ip"> </span><em>, are maintained</em>
-    </p>
+    <span></span>
+    <span>Giffen &amp; Co, LLC · All rights reserved · ©2020–<span id="year">2026</span></span>
+    <span class="visitor" id="visitor" hidden>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span id="visitor-text"></span>
+    </span>
   </footer>
+</main>
 
-  <script>
-    // Use an API to get the user's IP address
-    fetch('https://api.ipify.org?format=json')
-      .then(response => response.json())
-      .then(data => {
-        // Display the IP address in the paragraph element
-        document.getElementById('ip').innerHTML = data.ip;
-      });
-  </script>
-  
- 
-  
+<dialog id="login" aria-labelledby="login-title">
+  <div class="dlg">
+    <button type="button" class="x" id="login-close" aria-label="Close">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dhead">
+      <img src="assets/logo-wheat.png" alt="">
+      <h2 id="login-title">Partner Login</h2>
+      <p id="login-sub">Secure access for Giffen &amp; Co partners.</p>
+    </div>
+    <!-- Decoy form: nothing typed here is read, stored or sent anywhere. -->
+    <form id="login-form" autocomplete="off" novalidate>
+      <label>Username <input name="u" type="text" autocomplete="off" required></label>
+      <label>Password <input name="p" type="password" autocomplete="off" required></label>
+      <p class="err" id="login-err" role="alert" hidden></p>
+      <button type="submit" class="go" id="login-go"><span class="spin" id="login-spin" hidden></span><span id="login-label">Sign in</span></button>
+    </form>
+  </div>
+</dialog>
 
-  </body>
+<script>
+(() => {
+  // Copyright year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- Wheat field ----------
+  const field = document.getElementById('field');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const layers = [
+    { el: 'row-back',  src: 'assets/stalk-back.svg',  n: 80, hMin: 140, hMax: 185, beat: 4.2, base: 218, depth: 0.6 },
+    { el: 'row-mid',   src: 'assets/stalk-mid.svg',   n: 56, hMin: 220, hMax: 275, beat: 3.6, base: 128, depth: 0.8 },
+    { el: 'row-front', src: 'assets/stalk-front.svg', n: 34, hMin: 280, hMax: 340, beat: 3.0, base: 54,  depth: 1.0 }
+  ];
+  const stalks = [];
+  for (const L of layers) {
+    const row = document.getElementById(L.el);
+    const frag = document.createDocumentFragment();
+    const n = Math.round(L.n * Math.max(0.45, Math.min(1, innerWidth / 1440)));
+    for (let i = 0; i < n; i++) {
+      const left = (i + rnd() * 0.9) / n * 100;
+      const h = Math.round(L.hMin + rnd() * (L.hMax - L.hMin));
+      const wrap = document.createElement('span');
+      wrap.className = 'sw';
+      wrap.style.left = left.toFixed(2) + '%';
+      wrap.style.height = h + 'px';
+      const img = document.createElement('img');
+      img.className = 'stalk';
+      img.src = L.src;
+      img.alt = '';
+      img.style.animationDuration = (L.beat + rnd() * 1.6).toFixed(2) + 's';
+      img.style.animationDelay = (-rnd() * 6).toFixed(2) + 's';
+      wrap.appendChild(img);
+      frag.appendChild(wrap);
+      stalks.push({ wrap, left, h, base: L.base, depth: L.depth });
+    }
+    row.appendChild(frag);
+  }
+
+  // ---------- Pointer wind + hidden Team Login ----------
+  const team = document.getElementById('team');
+  let ptr = null, lastX = null, vx = 0, raf = 0;
+
+  function paint() {
+    raf = 0;
+    for (const s of stalks) {
+      let a = 0;
+      if (ptr) {
+        const dx = s.left - ptr.x;
+        const inX = Math.exp(-Math.pow(dx / 7, 2));
+        const inY = ptr.yb > s.base - 40 && ptr.yb < s.base + s.h + 40 ? 1 : 0;
+        const push = Math.max(-14, Math.min(14, ptr.vx * 2.2));
+        a = inX * inY * s.depth * ((dx >= 0 ? 1 : -1) * 11 + push);
+      }
+      s.wrap.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+    }
+    let reveal = 0;
+    if (ptr) {
+      const t = team.getBoundingClientRect();
+      const d = Math.hypot(ptr.cx - (t.left + t.width / 2), ptr.cy - (t.top + t.height / 2));
+      reveal = Math.max(0, Math.min(1, 1 - (d - 50) / 150));
+    }
+    team.style.opacity = (0.08 + 0.92 * reveal).toFixed(2);
+    team.style.transform = 'scale(' + (0.92 + 0.08 * reveal).toFixed(3) + ')';
+  }
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(paint); };
+
+  if (!reduce) {
+    field.addEventListener('pointermove', (e) => {
+      if (dialog.open) return;
+      const r = field.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width * 100 + 2) / 1.04;
+      vx = lastX != null ? (x - lastX) * 0.6 + vx * 0.4 : 0;
+      lastX = x;
+      ptr = { x, yb: r.bottom - e.clientY, vx, cx: e.clientX, cy: e.clientY };
+      schedule();
+    });
+    field.addEventListener('pointerleave', () => { ptr = null; lastX = null; vx = 0; schedule(); });
+  } else {
+    team.style.opacity = '0.35';
+  }
+
+  // ---------- Decoy login windows ----------
+  const dialog = document.getElementById('login');
+  const form = document.getElementById('login-form');
+  const err = document.getElementById('login-err');
+  const go = document.getElementById('login-go');
+  const spin = document.getElementById('login-spin');
+  const label = document.getElementById('login-label');
+  const copy = {
+    partner: { title: 'Partner Login', sub: 'Secure access for Giffen & Co partners.', err: 'We couldn’t verify those credentials. Partner access is by invitation only.' },
+    team:    { title: 'Team Login',    sub: 'Internal access for the Giffen & Co team.', err: 'We couldn’t verify those credentials. Contact your administrator.' }
+  };
+  let mode = 'partner', timer = 0;
+
+  function resetState() {
+    clearTimeout(timer);
+    form.reset();
+    err.hidden = true;
+    go.disabled = false; spin.hidden = true; label.textContent = 'Sign in';
+  }
+  document.querySelectorAll('[data-login]').forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.login;
+    document.getElementById('login-title').textContent = copy[mode].title;
+    document.getElementById('login-sub').textContent = copy[mode].sub;
+    resetState();
+    ptr = null; schedule();
+    dialog.showModal();
+  }));
+  document.getElementById('login-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', resetState);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();                 // never submitted, never read
+    err.hidden = true;
+    go.disabled = true; spin.hidden = false; label.textContent = 'Verifying';
+    timer = setTimeout(() => {
+      form.reset();
+      err.textContent = copy[mode].err;
+      err.hidden = false;
+      go.disabled = false; spin.hidden = true; label.textContent = 'Sign in';
+    }, 1400);
+  });
+
+  // ---------- Visitor IP + city ----------
+  fetch('https://ipapi.co/json/')
+    .then((r) => r.ok ? r.json() : Promise.reject())
+    .then((d) => {
+      if (!d || !d.ip || d.error) return;
+      document.getElementById('visitor-text').textContent = d.city ? d.ip + ' · ' + d.city : d.ip;
+      document.getElementById('visitor').hidden = false;
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
 </html>
