@@ -294,6 +294,30 @@
     if (pos === code.length) { pos = 0; harvest(); }
   });
 
+  // Each stalk rises from nothing at its own pace, then starts to sway.
+  function grow(maxDelay, baseDur, spread, done) {
+    let last = 0;
+    for (const s of stalks) {
+      const d = Math.round(Math.random() * maxDelay);
+      const dur = baseDur + Math.random() * spread;
+      const img = s.wrap.firstChild;
+      img.style.animationPlayState = 'paused';
+      s.wrap.style.transition = 'transform 1.1s cubic-bezier(.34,1.56,.64,1), scale ' + dur.toFixed(2) + 's cubic-bezier(.2,.8,.2,1) ' + d + 'ms';
+      s.wrap.style.scale = '1 1';
+      const end = d + dur * 1000;
+      setTimeout(() => { img.style.animationPlayState = 'running'; }, end * 0.85);
+      last = Math.max(last, end);
+    }
+    if (done) setTimeout(done, last);
+  }
+
+  // Opening: the field grows in
+  if (!reduce) {
+    for (const s of stalks) { s.wrap.style.transition = 'none'; s.wrap.style.scale = '1 0'; }
+    void field.offsetWidth;
+    requestAnimationFrame(() => grow(1600, 1.8, 1.2));
+  }
+
   function harvest() {
     harvesting = true;
     toast.textContent = 'Harvest season';
@@ -306,12 +330,7 @@
     }
     setTimeout(() => {
       toast.classList.remove('show');
-      for (const s of stalks) {
-        const d = Math.round(Math.random() * 900);
-        s.wrap.style.transition = 'transform 1.1s cubic-bezier(.34,1.56,.64,1), scale 2.6s cubic-bezier(.2,.8,.2,1) ' + d + 'ms';
-        s.wrap.style.scale = '1 1';
-      }
-      setTimeout(() => { harvesting = false; }, 3600);
+      grow(900, 2.2, 0.8, () => { harvesting = false; });
     }, 3200);
   }
 
